@@ -1,0 +1,21 @@
+{
+  "pet": {
+    "name": "Kira",
+    "updatedName": "Kira Cute",
+    "initialStatus": "available",
+    "updatedStatus": "sold",
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "tags": [
+      {
+        "id": 1,
+        "name": "automation"
+      }
+    ],
+    "photoUrls": [
+      "https://example.com/kira.jpg"
+    ]
+  }
+}

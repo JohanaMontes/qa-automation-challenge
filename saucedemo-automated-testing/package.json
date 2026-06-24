@@ -1,0 +1,29 @@
+{
+  "name": "saucedemo-automated-testing",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rm -rf target",
+    "test": "cucumber-js",
+    "report": "serenity-bdd run --source ./target/site/serenity --destination ./target/site/serenity",
+    "test:report": "npm run clean && npm test && npm run report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@cucumber/cucumber": "12.9.0",
+    "@serenity-js/assertions": "^3.44.0",
+    "@serenity-js/console-reporter": "^3.44.0",
+    "@serenity-js/core": "^3.44.0",
+    "@serenity-js/cucumber": "^3.44.0",
+    "@serenity-js/playwright": "^3.44.0",
+    "@serenity-js/serenity-bdd": "^3.44.0",
+    "@serenity-js/web": "^3.44.0",
+    "playwright": "1.60.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}

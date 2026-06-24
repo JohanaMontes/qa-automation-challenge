@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Archivos generados por Serenity
+target/
+.serenity/
+
+# Resultados temporales
+reports/
+screenshots/
+test-results/
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos del sistema
+.DS_Store
+
+# Archivos de VS Code
+.vscode/

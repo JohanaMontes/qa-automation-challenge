@@ -1,0 +1,33 @@
+CONCLUSIONES Y HALLAZGOS DEL EJERCICIO
+
+1. Objetivo alcanzado
+Se implementó una prueba funcional automatizada E2E sobre la aplicación SauceDemo, cubriendo el flujo completo de compra solicitado: inicio de sesión, selección de dos productos, visualización del carrito, diligenciamiento de la información del comprador, finalización de la compra y validación del mensaje de confirmación “Thank you for your order!”.
+
+2. Cobertura adicional
+Como escenario complementario, se automatizó un inicio de sesión con usuario bloqueado y se validó el mensaje de error mostrado por la aplicación. Este caso permitió comprobar el manejo de un flujo negativo y ampliar la cobertura funcional del ejercicio.
+
+3. Arquitectura y mantenibilidad
+La solución se construyó con Serenity/JS, Cucumber, TypeScript, Playwright y el patrón Screenplay. La separación entre Features, Step Definitions, Tasks, Questions, UI y datos de prueba permitió mantener responsabilidades claras, facilitar la lectura del código y mejorar su mantenibilidad.
+
+4. Gestión de datos
+Los usuarios, productos, datos del comprador y mensajes esperados se centralizaron en un archivo JSON de entrada. Esto evita valores quemados en los escenarios y permite modificar o ampliar los datos sin alterar la lógica de automatización.
+
+5. Localizadores
+Se priorizaron selectores estables, principalmente atributos data-test e identificadores id. Esto reduce la fragilidad de las pruebas frente a cambios visuales o de estilos en la aplicación.
+
+6. Resultados obtenidos
+Se ejecutaron tres casos de prueba:
+- Inicio de sesión exitoso.
+- Inicio de sesión con usuario bloqueado.
+- Compra exitosa de dos productos.
+
+Los tres escenarios finalizaron correctamente, con un resultado de aprobación del 100 %.
+
+7. Evidencias y reporte
+Se configuró Serenity BDD Reports para generar resultados en formato JSON y un reporte HTML con el detalle de features, escenarios, pasos, tiempos de ejecución y cobertura funcional. Este reporte facilita el análisis de la ejecución y sirve como evidencia del resultado de las pruebas.
+
+8. Hallazgos técnicos
+Durante la implementación se identificó la importancia de mantener alineadas las versiones de Serenity/JS, Cucumber, Playwright, Node.js y TypeScript. También se evidenció que las frases definidas en los archivos Feature deben coincidir exactamente con sus Step Definitions para evitar pasos indefinidos.
+
+9. Conclusión general
+El ejercicio permitió construir una solución automatizada funcional, reutilizable y organizada. La implementación cumple con el flujo solicitado y demuestra el uso de buenas prácticas como separación de responsabilidades, reutilización de tareas, centralización de datos, validaciones mediante Questions y generación automática de reportes.

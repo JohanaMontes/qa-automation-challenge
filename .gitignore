@@ -1,0 +1,26 @@
+# Node.js
+**/node_modules/
+
+# Maven, Serenity y reportes
+**/target/
+**/reports/
+**/screenshots/
+**/test-results/
+
+# Java
+**/*.class
+
+# Variables de entorno
+**/.env
+**/.env.*
+
+# Editores
+**/.vscode/
+**/.idea/
+**/*.iml
+
+# Sistema operativo
+**/.DS_Store
+
+# Logs
+**/*.log

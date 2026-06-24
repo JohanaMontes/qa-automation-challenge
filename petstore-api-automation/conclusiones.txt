@@ -1,0 +1,54 @@
+CONCLUSIONES – AUTOMATIZACIÓN API SWAGGER PETSTORE
+
+Se implementó satisfactoriamente la automatización del flujo solicitado sobre la API pública Swagger PetStore utilizando Karate, Java, Maven y JUnit.
+
+La solución cubre los cuatro puntos principales del reto:
+
+1. Creación de una mascota mediante el servicio POST /pet.
+2. Consulta de la mascota creada mediante GET /pet/{petId}.
+3. Actualización del nombre y del estado de la mascota mediante PUT /pet.
+4. Consulta de la mascota actualizada mediante GET /pet/findByStatus?status=sold.
+
+El escenario fue diseñado como un flujo encadenado, debido a que cada operación depende de la información obtenida en el paso anterior. El identificador generado al crear la mascota se reutiliza en la consulta, actualización y validación final.
+
+Se utilizó un identificador dinámico generado a partir de la fecha y hora del sistema. Esta decisión permite disminuir el riesgo de conflictos con otros registros, teniendo en cuenta que Swagger PetStore es una API pública y compartida por diferentes usuarios.
+
+Durante la consulta por estado `sold` se evidenció que el servicio devuelve un arreglo con todas las mascotas que cumplen dicha condición, y no únicamente la mascota creada en la prueba. Por esta razón, se implementó un filtro dentro de Karate utilizando el identificador dinámico, permitiendo localizar y validar específicamente la mascota gestionada durante la ejecución.
+
+Se validaron los códigos de respuesta HTTP y los principales datos retornados por la API, entre ellos:
+
+* Identificador de la mascota.
+* Nombre inicial.
+* Nombre actualizado.
+* Estado inicial `available`.
+* Estado actualizado `sold`.
+* Categoría.
+* Fotografías.
+* Tipo de estructura retornada.
+* Existencia de la mascota dentro del arreglo consultado por estado.
+
+Como parte de las buenas prácticas implementadas, se destacan las siguientes:
+
+* Separación entre configuración, datos de prueba, escenario y clase runner.
+* Centralización de los datos en el archivo `test-data.json`.
+* Uso de una URL base definida en `karate-config.js`.
+* Generación dinámica del identificador de la mascota.
+* Reutilización de variables entre las diferentes peticiones.
+* Validación tanto del código HTTP como del contenido de las respuestas.
+* Uso de nombres descriptivos para escenarios, variables y archivos.
+* Implementación de un flujo encadenado que conserva la trazabilidad de los datos.
+* Generación automática de reportes HTML.
+* Exclusión de archivos compilados y resultados temporales mediante `.gitignore`.
+* Documentación de los pasos de instalación y ejecución dentro del archivo `README.md`.
+
+La separación de los datos de prueba facilita el mantenimiento del proyecto, ya que permite modificar nombres, estados, categorías y demás valores sin alterar directamente la lógica del escenario.
+
+Karate permitió implementar las peticiones y validaciones directamente en el archivo `.feature`, sin requerir clases adicionales para la definición de pasos. Esto hace que el escenario sea más fácil de leer y reduce la cantidad de código necesaria para automatizar servicios REST.
+
+Maven permitió administrar las dependencias, ejecutar las pruebas y generar los archivos resultantes dentro de la carpeta `target`.
+
+Como consideración técnica, al tratarse de una API pública, los datos pueden ser modificados o eliminados por otros usuarios. También es posible que las consultas por estado retornen una gran cantidad de registros. Por este motivo, el uso de identificadores dinámicos y filtros específicos resulta necesario para aumentar la estabilidad de la prueba.
+
+No se identificaron defectos funcionales que impidieran completar el flujo solicitado. El comportamiento del endpoint `findByStatus`, al devolver todas las mascotas asociadas al estado consultado, corresponde al diseño esperado del servicio.
+
+En conclusión, el proyecto cumple con los requisitos funcionales del reto, aplica buenas prácticas de organización y reutilización, valida correctamente las respuestas de la API y genera evidencia de ejecución mediante los reportes de Karate.

@@ -1,0 +1,37 @@
+{
+  "users": {
+    "standard": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "problemUser": {
+      "username": "standard_user1",
+      "password": "secret_sauce"
+    },
+    "locked": {
+      "username": "locked_out_user",
+      "password": "secret_sauce"
+    }
+  },
+  "buyers": {
+    "buyerOne": {
+      "firstName": "Johana",
+      "lastName": "Montes",
+      "postalCode": "110111"
+    },
+    "buyerTwo": {
+      "firstName": "Laura",
+      "lastName": "Gómez",
+      "postalCode": "110221"
+    }
+  },
+  "products": {
+    "firstProduct": "Sauce Labs Backpack",
+    "secondProduct": "Sauce Labs Bike Light"
+  },
+  "expectedMessages": {
+  "inventoryTitle": "Products",
+  "purchaseConfirmation": "Thank you for your order!",
+  "lockedUser": "Epic sadface: Sorry, this user has been locked out."
+}
+}
